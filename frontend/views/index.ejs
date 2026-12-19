@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Posts</title>
+</head>
+<body>
+    <h1>Posts</h1>
+    <div class="outer">
+        <% for (let post of posts){ %>
+            
+            <div class ="post">
+                <h4 class="user">@<%= post.username %></h4>
+                <p class="content"><%= post.content %></p>
+                <form action="/posts/<%= post.id %>"><button>View Post in detail</button></form>
+                <form action="/posts/<%= post.id %>/edit" method="get">
+                    <button>Edit Post</button>
+                </form>
+                <form action="/post/<%= post.id %>?_method=DELETE" method="post">
+                    <button>Delete Post</button>
+                </form>
+
+            </div>
+            </form>
+        <% } %>
+        <div>
+            <a class="button-link" href="http://localhost:8080/posts/new">Create a new Post</a>
+        </div>
+    
+    </div>
+    
+
+</body>
+</html>
